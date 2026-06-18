@@ -33,46 +33,39 @@ Open *PluginExtension.cs*, copy/paste these lines and rename the buttonId, text,
 
 ```csharp
 // Add a button that executes the command
-string buttonId = "MYCOMMAND_BUTTON"; //RENAME
-bool exists = panel.Source.Items.OfType<RibbonButton>().Any(b => b.Id == buttonId);
-if (!exists)
+string buttonId2 = "MYPICKFIRST_BUTTON"; //RENAME: buttonId3 = "THIRD_BUTTON"
+bool exists2 = panel.Source.Items.OfType<RibbonButton>().Any(b => b.Id == buttonId2); //RENAME: bool exists3 = ... buttonId3...
+if (!exists2)
 {
-    var btn = new RibbonButton
+    var btn2 = new RibbonButton //RENAME: btn3 = ...
     {
-        Id = buttonId,
-        Text = "MyCommand", //RENAME
+        Id = buttonId2,
+        Text = "MyPickFirst", //RENAME
         ShowText = true,
         ShowImage = true,
         Size = RibbonItemSize.Large,
         Orientation = System.Windows.Controls.Orientation.Vertical
     };
 
-    // Try to load a PNG from the Assets folder next to the plugin DLL; fall back to programmatic image
+    // Reuse the existing image-loading logic; fall back silently if not available
     try
-    {
-        btn.Image =
-            LoadEmbeddedImage(
-                "AutoCAD_2027_Plugin_CS1.Assets.tablet16.png"); //RENAME
+{
+        btn2.Image = LoadEmbeddedImage("AutoCAD_2027_Plugin_CS1.Assets.tablet16.png"); //RENAME: btn3.Image = ...
 
-        btn.LargeImage =
-            LoadEmbeddedImage(
-                "AutoCAD_2027_Plugin_CS1.Assets.tablet32.png"); //RENAME
+        btn2.LargeImage = LoadEmbeddedImage("AutoCAD_2027_Plugin_CS1.Assets.calc32.png"); //RENAME btn3.LargeImage = ...
     }
     catch
     {
-
     }
 
-    // Use a simple ICommand implementation to execute the AutoCAD command
-    btn.CommandHandler = new ExecuteCommandHandler("MyCommand"); //RENAME
+    btn2.CommandHandler = new ExecuteCommandHandler("MyPickFirst"); //RENAME btn3.CommandHandler = ... "NewCommandCreatedBefore"
 
     // Tooltip / hover description
     try
     {
-        btn.ToolTip = "Writes a greeting message to the command line.\nKeyboard shortcut: SH1"; //UPDATE
+        btn2.ToolTip = "Run MyPickFirst: operates on the current selection (pickfirst) if present."; //RENAME: btn3.Tooltip = ...
     }
     catch { }
 
-    panel.Source.Items.Add(btn);
-}
-```
+    panel.Source.Items.Add(btn2); //RENAME btn3
+}```
