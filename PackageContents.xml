@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0" AppVersion="1.0.0" ProductCode="{20C5D05B-CD56-4353-9ACF-C124D3FC5BA9}" UpgradeCode="{DF7619D4-489B-4C55-BD84-4543DC99AF8D}" Name="AutoCAD 2027 Plugin CS1">
+  <Components>
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" />
+    <ComponentEntry AppName="AutoCAD 2027 Plugin CS1" ModuleName="./Contents/AutoCAD 2027 Plugin CS1.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>

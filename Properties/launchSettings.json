@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "AutoCAD_2027_Plugin_CS1": {
+      "commandName": "Project"
+    },
+    "Acad": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\AutoCAD 2027\\acad.exe"
+    }
+  }
+}
