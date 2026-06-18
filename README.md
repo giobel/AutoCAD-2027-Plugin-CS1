@@ -39,7 +39,7 @@ if (!exists2)
 {
     var btn2 = new RibbonButton //RENAME: btn3 = ...
     {
-        Id = buttonId2,
+        Id = buttonId2, //RENAME: buttonId3
         Text = "MyPickFirst", //RENAME
         ShowText = true,
         ShowImage = true,
